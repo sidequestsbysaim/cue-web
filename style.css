@@ -310,3 +310,26 @@ aside footer{min-height:max-content}
  #miniStage button{font-size:12px;padding:0 5px}
  #reader.mini #pace{display:none}
 }
+
+/* Saved setups and library organisation */
+.saved-tools{display:flex;gap:8px;margin:0 0 12px}
+.saved-tools button,#folderFilter{border:1px solid var(--edge);background:var(--surface);color:var(--body);font-size:13px;min-height:36px}
+.saved-tools button{flex:1}
+.saved-tools button:hover,#folderFilter:hover{background:var(--soft)}
+#folderFilter{display:block;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 12px;margin-top:10px;flex-shrink:0}
+#folderFilter:before{content:"▾";margin-right:9px}
+#folderFilter.active{background:var(--selected);color:var(--strong)}
+#folderFilter+h3{margin-top:16px}
+#options .choice-row{display:flex;align-items:center;border-top:1px solid var(--edge)}
+#options .choice-row button:last-child{width:auto;color:var(--danger);font-size:12px}
+#options button.choice{text-align:left;overflow-wrap:anywhere;white-space:normal;padding-block:9px}
+#options .danger{color:var(--danger)}
+#options .colors{display:flex;gap:16px;margin:12px 4px 16px}
+#options .colors label{flex:1;font-size:13px;justify-content:space-between}
+.colors input{width:40px;height:36px;cursor:pointer}
+.swatch{font-size:24px;font-weight:650;padding:20px;border-radius:12px}
+#preview.custom,#reader.custom{background:var(--page)}
+#preview.custom .paper,#reader.custom .paper{color:var(--letters)}
+.screen.custom.line-focus .guide{background:transparent;border-color:var(--letters)}
+.screen.custom.line-focus .paper>span{opacity:1}
+.screen.custom .guide:before,.screen.custom .guide:after{border-left-color:var(--letters)}

@@ -5,7 +5,7 @@
 <header><img src="logo.svg" width="36" alt="">Cue<button class="compact" data-do="library" aria-label="Close library">@X</button></header>
 <button class="primary" data-do="new">@Plus New script</button>
 <label class="search">@Search<input id="query" type="search" placeholder="Search scripts" aria-label="Search scripts"></label>
-<h3>My scripts <span id="total"></span></h3><nav aria-label="Scripts"></nav>
+<button id="folderFilter" data-do="folders">Folders</button><h3>My scripts <span id="total"></span></h3><nav aria-label="Scripts"></nav>
 <footer><button id="install" hidden data-do="install">@Download Install Cue</button><button data-do="import">@Import Import text</button><button data-do="trash">@Trash2 Recently deleted</button><div class="library-bottom"><button data-do="settings">@Settings Settings</button><button data-do="appearance" title="Dark mode" aria-label="Dark mode">@Moon</button></div></footer>
 </aside>
 <section id="editor">
@@ -21,7 +21,7 @@
 <footer><span id="stats"></span><div id="writer-tools"><button data-do="smaller" title="Smaller editor text" aria-label="Smaller editor text">A−</button><button data-do="larger" title="Larger editor text" aria-label="Larger editor text">A+</button><button data-do="focus" title="Focus mode" aria-label="Focus mode">@Maximize</button></div><button class="compact" data-do="setup">@SlidersHorizontal Setup</button><button class="compact start primary" data-do="start">@Play Start</button></footer>
 </section>
 <section id="setup"><header>Reader setup<button class="compact" data-do="setup" aria-label="Close setup">@X</button><button data-do="reset" aria-label="Reset reader settings" title="Reset reader settings">@RotateCcw</button></header>
-<div id="controls"><div class="preview-wrap"><div class="preview-label"><span>Preview</span><button data-do="contrast" title="Switch reader contrast" aria-label="Switch reader contrast">@Sun</button></div><div id="preview" class="screen"><div class="guide"></div><div class="paper"></div></div></div><div class="setting"><label>@Play Scrolling</label><div id="mode" class="seg"><button data-do="auto">Auto</button><button data-do="manual">Manual</button></div></div><div id="ranges"></div>
+<div id="controls"><div class="saved-tools"><button data-do="profiles">Profiles</button><button data-do="themes">Colours</button></div><div class="preview-wrap"><div class="preview-label"><span>Preview</span><button data-do="contrast" title="Switch reader contrast" aria-label="Switch reader contrast">@Sun</button></div><div id="preview" class="screen"><div class="guide"></div><div class="paper"></div></div></div><div class="setting"><label>@Play Scrolling</label><div id="mode" class="seg"><button data-do="auto">Auto</button><button data-do="manual">Manual</button></div></div><div id="ranges"></div>
 <div class="setting"><label>@ScanLine Guide position</label><div id="guide" class="seg"></div></div>
 <div class="setting"><label>@Timer Countdown</label><div id="delay" class="seg"></div></div>
 <label class="setting row">@Rows3 Highlight current line<input id="lineFocus" type="checkbox" role="switch"></label><label class="setting row">@FlipHorizontal Mirror text<input id="mirror" type="checkbox" role="switch"></label>
@@ -45,7 +45,7 @@
 <button data-do="dock">Return to this tab</button></div>
 </section>
 <div id="reader" class="screen" hidden tabindex="-1"><button id="grip" aria-label="Move reader" title="Drag or use arrow keys"></button><div class="guide"></div><div class="paper"></div>
-<header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button id="cueList" data-do="cueList" title="Jump to cue" aria-label="Jump to cue" hidden>@Rows3</button><button data-do="theme" aria-label="Switch contrast">@Sun</button><button id="floatButton" data-do="float" title="Float reader" aria-label="Float reader">@Monitor</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
+<header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button id="cueList" data-do="cueList" title="Jump to cue or bookmark" aria-label="Jump to cue or bookmark" hidden>@Rows3</button><button data-do="theme" aria-label="Switch contrast">@Sun</button><button id="floatButton" data-do="float" title="Float reader" aria-label="Float reader">@Monitor</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
 <button id="skipHold" data-do="skipHold" hidden>Skip pause</button><div id="count" hidden></div>
 <footer><button data-do="restart" aria-label="Restart">@RotateCcw</button><button data-do="back" aria-label="Previous paragraph">@SkipBack</button><button id="play" data-do="play"></button><button data-do="next" aria-label="Next paragraph">@SkipForward</button><button data-do="slower" aria-label="Slow down">@ChevronLeft</button><span id="pace"></span><button data-do="faster" aria-label="Speed up">@ChevronRight</button></footer>
 </div>
