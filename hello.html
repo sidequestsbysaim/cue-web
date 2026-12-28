@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cue — Eyes up. A free browser teleprompter.</title>
+<meta name="description" content="Keep your script close to the lens. Read at your pace on a phone, tablet or laptop with Cue, a free browser teleprompter.">
+<meta name="theme-color" content="#fff9e9"><link rel="icon" href="logo.svg">
+<style>
+*{box-sizing:border-box}body{--paper:#fff9e9;--red:#c83519;--lime:#e1ff6b;--ink:#171614;margin:0;background:var(--paper);color:var(--ink);font:18px/1.45 'Helvetica Neue',Arial,sans-serif}a,button,select{color:inherit;font:inherit;cursor:pointer;text-decoration:none}button,select{border:none;background:none;padding:0}a:focus-visible,button:focus-visible,select:focus-visible{outline:4px solid #508bf9;outline-offset:4px}
+header,main,footer{max-width:1440px;padding-inline:5%;margin:auto}nav,footer,.brand,.actions,.pill,.controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}nav,footer,.controls{justify-content:space-between}nav{padding:24px 0;border-bottom:1px solid #17161444}.brand{font-weight:800;font-size:36px;line-height:1;letter-spacing:-.075em;gap:9px}.brand img{width:1em}.pill{background:var(--ink);color:var(--paper);font-weight:bold;font-size:17px;border-radius:100px;padding:14px 25px;transition:.2s}.pill:hover{transform:translateY(-3px);box-shadow:0 4px var(--red)}.pill span{font-size:22px;line-height:1}
+.hero,.demo{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4%;padding-block:clamp(55px,6.7vw,104px)}
+small,.mono{font:700 13px/1.4 Menlo,monospace;letter-spacing:.07em;text-transform:uppercase}
+h1,h2,p{margin:0}h1,h2{font-weight:800;letter-spacing:-.082em;line-height:.91;text-wrap:balance}h1{font-size:clamp(70px,8.6vw,126px);margin:27px 0 30px -.05em}h1 i{color:var(--red);font:italic 1em/.94 Georgia,serif;letter-spacing:-.075em;display:inline-block;animation:enter .65s .15s both}p{font-size:clamp(18px,1.58vw,24px);max-width:37ch;letter-spacing:-.025em}.actions{margin-top:32px;gap:24px}.actions .pill{background:var(--red);padding:18px 26px}.actions .pill:hover{box-shadow:0 4px var(--ink)}#watch{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:bold}#watch b{display:grid;place-items:center;border:2px solid;border-radius:50%;width:38px;height:38px;padding-left:2px;font-size:14px}#watch:hover b{background:var(--ink);color:var(--paper)}
+.art{position:relative;isolation:isolate;animation:enter .7s both}.art svg{width:100%;display:block}.pupils{animation:dart 4s infinite}.mask{transform-origin:300px 273px;animation:blink 4s infinite}.head{transform-origin:300px 290px;animation:bob 4s infinite}.notes{animation:paper 4s infinite}.tag{position:absolute;right:-3%;bottom:9%;background:var(--lime);border:3px solid var(--ink);font-weight:800;letter-spacing:-.06em;font-size:clamp(24px,3vw,48px);padding:.16em .64em;transform:rotate(-9deg);box-shadow:-4px 5px;animation:stamp 4s infinite}
+@keyframes enter{from{opacity:0;transform:translateY(32px)}}@keyframes dart{0%,30%,100%{transform:translate(1px,32px)}36%,90%{transform:translateY(0)}}@keyframes blink{33%,39%,73%,79%{transform:scaleY(1)}36%,76%{transform:scaleY(.04)}}@keyframes bob{0%,30%,100%{transform:rotate(6deg) translateY(10px)}41%,90%{transform:rotate(-4deg) translateY(-18px)}}@keyframes paper{0%,30%,100%{transform:translateY(0)}45%,90%{transform:translateY(210px)}}@keyframes stamp{0%,38%,100%{opacity:0;scale:.5}44%{opacity:1;scale:1.16}50%,90%{opacity:1;scale:1}}
+.demo{border-top:1px solid #17161444;grid-template-columns:1fr 1.25fr;gap:7%}h2{font-size:clamp(50px,6vw,88px);margin:20px 0 26px}.reader{background:var(--ink);color:var(--paper);border-radius:25px;padding:6%;font-size:clamp(23px,3.2vw,48px);letter-spacing:-.05em;font-weight:bold}.lines{height:4.5em;overflow:hidden;position:relative;margin: .6em 0}.lines div{height:1.5em;transition:transform .4s ease;color:#aca9a1;text-align:center;white-space:nowrap}.lines div.now{background:var(--lime);color:var(--ink);border-radius:10px}.controls{font-size:16px;letter-spacing:0;gap:8px}.controls .pill{background:var(--lime);color:var(--ink);font-size:16px;padding:12px 19px}select{background:var(--ink);padding:8px;border:1px solid #ffffff77;border-radius:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding-bottom:8%}.steps article{padding-top:20px;border-top:2px solid}.steps p{font-size:18px}h3{font-size:30px;letter-spacing:-.055em;margin:18px 0 8px}.steps small{color:var(--red)}footer{background:var(--lime);padding-block:45px}footer strong{font-size:clamp(30px,4vw,66px);letter-spacing:-.07em}
+dialog{background:var(--ink);color:white;padding:0;border:none;border-radius:14px;max-width:95vw;max-height:96dvh}dialog::backdrop{background:#111e}dialog div{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;gap:15px}dialog button{padding:6px}video{display:block;width:min(92vw,48dvh);aspect-ratio:9/16;max-height:85dvh}
+@media(max-width:850px){.hero,.demo{grid-template-columns:1fr;gap:42px;padding-block:44px}.hero{justify-items:center;text-align:center}.actions{justify-content:center}.hero p{margin:auto}h1{font-size:clamp(70px,16vw,110px)}.art{width:min(96%,530px)}.reader{font-size:clamp(20px,6.3vw,44px)}.steps{grid-template-columns:1fr;gap:30px;padding-bottom:60px}.steps p{max-width:50ch}.brand{font-size:31px}nav{padding:17px 0}.pill,.actions .pill{padding:13px 17px;font-size:15px}.actions{gap:16px}#watch{font-size:15px}.demo p{max-width:50ch}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.notes{transform:translateY(240px)}}
+</style></head><body>
+<header><nav><div class="brand"><img src="logo.svg" alt="">Cue</div><a class="pill" href="./">Open Cue <span>↗</span></a></nav></header>
+<main>
+<section class="hero">
+<div><small>Free browser teleprompter</small>
+<h1>Eyes up.<br><i>Script on.</i></h1>
+<p>Keep your words close to the lens. Cue scrolls your script at your pace on your phone, tablet or laptop.</p>
+<div class="actions"><a class="pill" href="./">Try Cue free <span>↗</span></a><button id="watch"><b aria-hidden="true">▶</b> Watch 20s</button></div></div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 600 590">
+<defs><clipPath id="frame"><rect width="600" height="590" rx="42"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect width="600" height="590" fill="#d53819"/>
+<path d="M38 100V40H98M502 40H562V100M562 490V550H502M98 550H38V490" fill="none" stroke="#fff9e9" stroke-width="4"/>
+<circle cx="65" cy="69" r="8" fill="#e1ff6b"/><text x="83" y="75" fill="#fff9e9" font-family="monospace" font-weight="bold" font-size="18">TAKE 48</text>
+<g class="head" fill="#171614">
+<circle cx="300" cy="310" r="208"/><circle cx="300" cy="300" r="206" fill="#ffcf49" stroke="#171614" stroke-width="5"/>
+<g class="mask"><g fill="#fff9e9" stroke="#171614" stroke-width="5"><ellipse cx="226" cy="267" rx="72" ry="91"/><ellipse cx="374" cy="267" rx="72" ry="91"/></g>
+<g class="pupils"><ellipse cx="235" cy="265" rx="38" ry="46"/><ellipse cx="365" cy="265" rx="38" ry="46"/><g fill="#fff9e9"><circle cx="247" cy="247" r="10"/><circle cx="377" cy="247" r="10"/></g></g></g>
+<path d="M186 170L231 154M369 154L414 170M228 388Q300 477 372 388" stroke="#171614" stroke-width="13" stroke-linecap="round" fill="none"/>
+<g fill="#d53819"><ellipse cx="164" cy="363" rx="23" ry="12"/><ellipse cx="436" cy="363" rx="23" ry="12"/></g></g>
+<g class="notes"><g transform="rotate(5 300 500)"><rect x="107" y="398" width="386" height="300" fill="#fff9e9" stroke="#171614" stroke-width="5"/><rect x="234" y="376" width="132" height="45" fill="#ffc953" opacity=".9"/><text x="300" y="470" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="31">MY NOTES</text><path d="M150 505H449M150 538H420M150 571H441" stroke="#171614" stroke-width="7"/></g></g></g></svg><div class="tag">Nailed it!</div></div>
+</section>
+<section class="demo"><div><small>Try a few lines</small><h2>Read this<br>out loud.</h2><p>Press play and look straight ahead. If the words run away from you, slow them down.</p></div>
+<div class="reader"><div class="controls"><small>Cue / Demo</small><span id="count" class="mono"></span></div><div class="lines"></div>
+<div class="controls"><button class="pill" id="play">Play</button><button id="reset">Restart</button><select id="pace" aria-label="Reading speed"><option value="100">100 wpm</option><option selected value="140">140 wpm</option><option value="190">190 wpm</option></select></div></div></section>
+<section class="steps">
+<article><small>01 / Write</small><h3>Start with a line.</h3><p>Paste a script or write in Cue. Your drafts stay in this browser. Download a backup before clearing site data.</p></article>
+<article><small>02 / Set up</small><h3>Get it in sight.</h3><p>Send the script to your phone with Share script. Set it beside the lens and make the words as big as you need.</p></article>
+<article><small>03 / Roll</small><h3>Leave room to riff.</h3><p>Pick automatic scrolling or move line by line. Bookmark the tricky bits so you can jump back for another take.</p></article>
+</section></main>
+<footer><div><strong>Ready for take one?</strong><br><small>Cue by Sidequests by Saim</small></div><a class="pill" href="./">Open Cue free <span>↗</span></a></footer>
+<dialog aria-label="Cue promo"><div><small>Take 48 · 20s</small><button id="closeMovie">Close ✕</button></div><video playsinline controls preload="none" src="Cue-Promo.mp4" aria-label="A creator stops looking down at notes by using Cue near the lens."></video></dialog>
+<script>
+const $=s=>document.querySelector(s),modal=$('dialog'),video=$('video'),play=$('#play'),pace=$('#pace')
+$('#watch').onclick=()=>{stop();modal.showModal();video.currentTime=0;video.play().catch(()=>{})}
+$('#closeMovie').onclick=()=>modal.close()
+modal.onclose=()=>video.pause()
+const rows=['I’m great at','eye contact.','With my notes.','So I moved them','up to the lens.','And look at that.','I’m talking to you.'].map(s=>{const el=document.createElement('div');el.textContent=s;$('.lines').append(el);return el})
+let i=0,timer
+function show(){rows.forEach((r,j)=>{r.classList.toggle('now',j===i);r.style.transform='translateY('+(1-i)*100+'%)'});$('#count').textContent=(i+1)+' / '+rows.length}
+function stop(){clearTimeout(timer);timer=null;play.textContent='Play'}
+function tick(){stop();play.textContent='Pause';timer=setTimeout(()=>{if(i===rows.length-1){stop();play.textContent='Replay';return}i++;show();tick()},60000*rows[i].textContent.split(' ').length/pace.value)}
+play.onclick=()=>{if(timer)return stop();if(i===rows.length-1)i=0;show();tick()}
+$('#reset').onclick=()=>{stop();i=0;show()}
+pace.onchange=()=>{if(timer)tick()}
+show()
+</script></body></html>
