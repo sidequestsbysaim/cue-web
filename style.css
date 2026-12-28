@@ -248,3 +248,36 @@ aside footer{min-height:max-content}
 #reader.low-guide #skipHold{top:75px;bottom:auto}
 @media(max-width:480px){#tools{gap:0;justify-content:space-between}#tools button{min-width:calc(100% / 7);padding:0!important}#reader:has(#cueList:not([hidden])) #elapsed{font-size:10px;white-space:normal}#reader:has(#cueList:not([hidden])) .timing{margin:0}}
 @media(max-height:480px){#reader #skipHold{bottom:60px;min-height:36px;font-size:13px}}
+/* Floating and compact readers */
+#setup .float-launch{display:flex;gap:7px;min-height:50px;padding:0 13px;background:var(--surface);border:1px solid var(--edge);color:var(--ink)}
+#setup .float-launch:hover{background:var(--soft)}
+#setup .float-launch svg{fill:none;width:18px}
+#setup footer .primary{flex:1;min-width:0}
+#away{height:100dvh;align-items:center;justify-content:center;background:var(--rail);text-align:center;padding:20px}
+#away>div{max-width:380px}
+#away h1{font-size:26px;letter-spacing:-.8px;margin:20px 0 12px}
+#away button{width:100%;margin-top:8px}
+.reader-window{background:#000;overflow:hidden}
+#reader.detached [data-do=full]{display:none}
+#reader.detached header,#reader.detached footer{padding:2px;gap:0;border-radius:12px}
+#reader.detached header{top:4px;max-width:calc(100% - 12px)}
+#reader.detached footer{bottom:4px}
+#reader.detached button{min-height:37px;min-width:37px;padding:0 7px}
+#reader.detached #play{min-width:42px}
+#reader.detached #play span{display:none}
+#reader.detached #pace{width:52px;font-size:11px;white-space:normal}
+#reader.detached #skipHold{bottom:50px}
+#reader.detached.low-guide #skipHold{top:50px;bottom:auto}
+@media(max-width:400px){
+ #reader header{gap:0;width:calc(100% - 10px);padding:2px}
+ #reader header button{min-width:38px;padding:0 4px}
+ #reader header .timing{white-space:normal;line-height:1.05}
+ #reader #elapsed{font-size:11px}
+ #setup .float-launch{min-height:44px}
+}
+@media(max-width:300px){#reader.detached #pace,#reader.detached .timing{display:none}#reader.detached header{justify-content:space-between}}
+@media(max-height:225px){
+ #reader.detached button{min-height:30px}
+ #reader.detached #skipHold{bottom:38px;min-height:26px}
+ #reader.detached.low-guide #skipHold{top:38px;bottom:auto}
+}

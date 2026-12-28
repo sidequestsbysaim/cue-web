@@ -25,7 +25,7 @@
 <div class="setting"><label>@ScanLine Guide position</label><div id="guide" class="seg"></div></div>
 <div class="setting"><label>@Timer Countdown</label><div id="delay" class="seg"></div></div>
 <label class="setting row">@Rows3 Highlight current line<input id="lineFocus" type="checkbox" role="switch"></label><label class="setting row">@FlipHorizontal Mirror text<input id="mirror" type="checkbox" role="switch"></label>
-</div><footer><button class="primary start" data-do="start">@Play Start reader</button></footer></section>
+</div><footer><button class="primary start" data-do="start">@Play Start reader</button><button class="start float-launch" data-do="float" title="Float reader" aria-label="Float reader">@Monitor Float</button></footer></section>
 </main>
 <section id="incoming" hidden aria-label="Shared script">
 <header><img src="logo.svg" width="32" alt="">Cue<button data-do="dismissShared">@ArrowLeft My scripts</button></header>
@@ -33,8 +33,13 @@
 <div id="sharedText" tabindex="0"></div>
 <footer id="sharedActions" hidden><button class="primary" data-do="readShared">@Play Start reading</button><button data-do="saveShared">@Plus Save to library</button><button data-do="editShared">@CopyPlus Edit a copy</button></footer>
 </section>
+<section id="away" hidden>
+<div><img src="logo.svg" alt="Cue" width="44"><h1>Floating reader is open</h1><p></p>
+<button data-do="locate" class="primary">Show reader</button>
+<button data-do="dock">Return to this tab</button></div>
+</section>
 <div id="reader" class="screen" hidden tabindex="-1"><div class="guide"></div><div class="paper"></div>
-<header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button id="cueList" data-do="cueList" title="Jump to cue" aria-label="Jump to cue" hidden>@Rows3</button><button data-do="theme" aria-label="Switch contrast">@Sun</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
+<header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button id="cueList" data-do="cueList" title="Jump to cue" aria-label="Jump to cue" hidden>@Rows3</button><button data-do="theme" aria-label="Switch contrast">@Sun</button><button id="floatButton" data-do="float" title="Float reader" aria-label="Float reader">@Monitor</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
 <button id="skipHold" data-do="skipHold" hidden>Skip pause</button><div id="count" hidden></div>
 <footer><button data-do="restart" aria-label="Restart">@RotateCcw</button><button data-do="back" aria-label="Previous paragraph">@SkipBack</button><button id="play" data-do="play"></button><button data-do="next" aria-label="Next paragraph">@SkipForward</button><button data-do="slower" aria-label="Slow down">@ChevronLeft</button><span id="pace"></span><button data-do="faster" aria-label="Speed up">@ChevronRight</button></footer>
 </div>
