@@ -13,7 +13,7 @@
 <article><input id="title" aria-label="Script title" placeholder="Untitled script"><div id="tools" role="toolbar" aria-label="Edit script">
 <button data-do="undo" title="Undo" aria-label="Undo">@RotateCcw</button><button data-do="redo" title="Redo" aria-label="Redo">@RotateCcw</button>
 <button data-do="bold" title="Bold" aria-label="Bold"><b>B</b></button><button data-do="italic" title="Italic" aria-label="Italic"><i>I</i></button><button data-do="mark" title="Highlight" aria-label="Highlight"><u>H</u></button>
-<button data-do="find" title="Find and replace" aria-label="Find and replace">@Search <span>Find</span></button></div>
+<button data-do="cues" title="Insert a cue" aria-label="Insert a cue">@Timer <span>Cue</span></button><button data-do="find" title="Find and replace" aria-label="Find and replace">@Search <span>Find</span></button></div>
 <div id="finder" hidden><div><input id="term" placeholder="Find text" aria-label="Find text"><small id="result" aria-live="polite"></small><button data-do="previousHit" aria-label="Previous match">@ChevronLeft</button><button data-do="nextHit" aria-label="Next match">@ChevronRight</button><button data-do="closeFind" aria-label="Close find">@X</button></div>
 <div><input id="replacement" aria-label="Replacement" placeholder="Replace with"><button data-do="replace">Replace</button><button data-do="replaceAll">Replace all</button></div></div>
 <textarea id="body" placeholder="Write or paste your script here…" aria-label="Script text"></textarea>
@@ -34,8 +34,8 @@
 <footer id="sharedActions" hidden><button class="primary" data-do="readShared">@Play Start reading</button><button data-do="saveShared">@Plus Save to library</button><button data-do="editShared">@CopyPlus Edit a copy</button></footer>
 </section>
 <div id="reader" class="screen" hidden tabindex="-1"><div class="guide"></div><div class="paper"></div>
-<header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button data-do="theme" aria-label="Switch contrast">@Sun</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
-<div id="count" hidden></div>
+<header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button id="cueList" data-do="cueList" title="Jump to cue" aria-label="Jump to cue" hidden>@Rows3</button><button data-do="theme" aria-label="Switch contrast">@Sun</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
+<button id="skipHold" data-do="skipHold" hidden>Skip pause</button><div id="count" hidden></div>
 <footer><button data-do="restart" aria-label="Restart">@RotateCcw</button><button data-do="back" aria-label="Previous paragraph">@SkipBack</button><button id="play" data-do="play"></button><button data-do="next" aria-label="Next paragraph">@SkipForward</button><button data-do="slower" aria-label="Slow down">@ChevronLeft</button><span id="pace"></span><button data-do="faster" aria-label="Speed up">@ChevronRight</button></footer>
 </div>
 <dialog><header><strong></strong><button aria-label="Close" data-do="close">@X</button></header><div id="options"></div></dialog><input type="file" hidden id="file"><div id="toast" hidden role="status"></div>
