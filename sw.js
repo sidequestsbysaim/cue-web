@@ -1,5 +1,5 @@
 const prefix='cue-'+self.registration.scope+'-'
-const version=prefix+'da19641f86d6c9bc'
+const version=prefix+'502ee918e248d5cf'
 const assets=['./','index.html','share.html','app.js','style.css','icons.svg','logo.svg','app.webmanifest','cue-180.png','cue-192.png','cue-512.png']
 const urls=assets.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>event.waitUntil(

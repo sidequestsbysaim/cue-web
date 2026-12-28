@@ -281,3 +281,32 @@ aside footer{min-height:max-content}
  #reader.detached #skipHold{bottom:38px;min-height:26px}
  #reader.detached.low-guide #skipHold{top:38px;bottom:auto}
 }
+
+/* The in-tab reader stays movable even when browser windows are unavailable. */
+#away{display:flex}
+#miniStage{position:fixed;inset:0;background:var(--rail);display:flex;align-items:flex-end;justify-content:center;padding:12px 8px max(24px,env(safe-area-inset-bottom));text-align:center}
+#miniStage>div{max-width:420px}
+#miniStage strong{font-size:16px}
+#miniStage p{color:var(--muted);margin:7px auto 12px;line-height:1.4}
+#miniStage button{display:inline-flex;background:var(--surface);border:1px solid var(--edge);padding:0 12px;font-size:13px}
+#miniStage button:hover{background:var(--soft)}
+#grip{display:none}
+#reader.mini{inset:auto;width:min(560px,calc(100vw - 20px));height:min(320px,55dvh);border-radius:18px;box-shadow:0 15px 46px #0003,0 0 0 1px #8886}
+#reader.mini #grip{display:flex;position:absolute;top:0;left:0;width:100%;min-height:27px;justify-content:center;cursor:grab;touch-action:none;z-index:2;background:transparent}
+#reader.mini #grip:active{cursor:grabbing}
+#grip:after{content:"";background:#929292;width:54px;height:5px;border-radius:8px}
+#reader.mini header{top:26px;width:calc(100% - 12px)}
+#reader.mini.low-guide #skipHold{top:72px}
+#reader.mini .timing{white-space:normal;line-height:1.1}
+#reader.mini #elapsed{font-size:11px}
+@media(max-height:480px){
+ #miniStage{padding-bottom:6px}
+ #miniStage p{font-size:12px;margin:3px auto}
+ #miniStage button{min-height:32px}
+ #reader.mini{height:calc(100dvh - 125px)}
+ #reader.mini button{min-height:30px}
+}
+@media(max-width:345px){
+ #miniStage button{font-size:12px;padding:0 5px}
+ #reader.mini #pace{display:none}
+}
