@@ -1,6 +1,6 @@
 const prefix='cue-'+self.registration.scope+'-'
-const version=prefix+'6d0f667de618bf56'
-const assets=['./','index.html','app.js','style.css','icons.svg','logo.svg','app.webmanifest','cue-180.png','cue-192.png','cue-512.png']
+const version=prefix+'f23a52e8c9804571'
+const assets=['./','index.html','share.html','app.js','style.css','icons.svg','logo.svg','app.webmanifest','cue-180.png','cue-192.png','cue-512.png']
 const urls=assets.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>event.waitUntil(
  caches.open(version).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:'reload'}))))

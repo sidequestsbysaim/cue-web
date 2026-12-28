@@ -9,7 +9,7 @@
 <footer><button id="install" hidden data-do="install">@Download Install Cue</button><button data-do="import">@Import Import text</button><button data-do="trash">@Trash2 Recently deleted</button><div class="library-bottom"><button data-do="settings">@Settings Settings</button><button data-do="appearance" title="Dark mode" aria-label="Dark mode">@Moon</button></div></footer>
 </aside>
 <section id="editor">
-<header><button class="compact" data-do="library" aria-label="Scripts">@PanelLeft</button><span id="status" role="status"></span><div class="grow"></div><button data-do="send" aria-label="Send to another device">@Send <span>Send</span></button><button data-do="delete" title="Delete script" aria-label="Delete script">@Trash2 <span>Delete</span></button><button data-do="more" aria-label="Script actions">@Ellipsis</button></header>
+<header><button class="compact" data-do="library" aria-label="Scripts">@PanelLeft</button><span id="status" role="status"></span><div class="grow"></div><button data-do="send" aria-label="Share script" title="Share script">@Send <span>Share</span></button><button data-do="delete" title="Delete script" aria-label="Delete script">@Trash2 <span>Delete</span></button><button data-do="more" aria-label="Script actions">@Ellipsis</button></header>
 <article><input id="title" aria-label="Script title" placeholder="Untitled script"><div id="tools" role="toolbar" aria-label="Edit script">
 <button data-do="undo" title="Undo" aria-label="Undo">@RotateCcw</button><button data-do="redo" title="Redo" aria-label="Redo">@RotateCcw</button>
 <button data-do="bold" title="Bold" aria-label="Bold"><b>B</b></button><button data-do="italic" title="Italic" aria-label="Italic"><i>I</i></button><button data-do="mark" title="Highlight" aria-label="Highlight"><u>H</u></button>
@@ -27,6 +27,12 @@
 <label class="setting row">@Rows3 Highlight current line<input id="lineFocus" type="checkbox" role="switch"></label><label class="setting row">@FlipHorizontal Mirror text<input id="mirror" type="checkbox" role="switch"></label>
 </div><footer><button class="primary start" data-do="start">@Play Start reader</button></footer></section>
 </main>
+<section id="incoming" hidden aria-label="Shared script">
+<header><img src="logo.svg" width="32" alt="">Cue<button data-do="dismissShared">@ArrowLeft My scripts</button></header>
+<div class="intro"><small>SHARED SCRIPT</small><h1></h1><div id="sharedInfo" role="status"></div></div>
+<div id="sharedText" tabindex="0"></div>
+<footer id="sharedActions" hidden><button class="primary" data-do="readShared">@Play Start reading</button><button data-do="saveShared">@Plus Save to library</button><button data-do="editShared">@CopyPlus Edit a copy</button></footer>
+</section>
 <div id="reader" class="screen" hidden tabindex="-1"><div class="guide"></div><div class="paper"></div>
 <header><button data-do="exit">@ArrowLeft Edit</button><div class="timing"><span id="elapsed"></span><div class="track"><div id="progress"></div></div></div><button data-do="theme" aria-label="Switch contrast">@Sun</button><button data-do="full" aria-label="Toggle fullscreen">@Maximize</button></header>
 <div id="count" hidden></div>
