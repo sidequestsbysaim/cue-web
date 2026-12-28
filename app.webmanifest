@@ -1,0 +1,10 @@
+{
+  "name":"Cue Teleprompter","short_name":"Cue","id":"./","scope":"./","start_url":"./",
+  "description":"Write, rehearse and read your scripts on this device.",
+  "display":"standalone","theme_color":"#c33b20","background_color":"#ffffff",
+  "icons":[
+    {"src":"cue-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"cue-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"logo.svg","sizes":"any","type":"image/svg+xml"}
+  ]
+}
